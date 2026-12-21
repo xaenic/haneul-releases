@@ -1,8 +1,8 @@
 {
-  "versionCode": 7,
-  "versionName": "1.6",
-  "apk": "https://github.com/xaenic/haneul-releases/releases/download/v1.6/Haneul-1.6.apk",
-  "sha256": "3139f199df4f7fe2a9527f4631f1de69376182f5ac841d3b188a71292171b31a",
-  "size": 5059910,
-  "notes": "Cast to the app on your TV like Netflix, a TV player you can use with the remote, smaller buttons, and an upright remote while casting."
+  "versionCode": 8,
+  "versionName": "1.7",
+  "apk": "https://github.com/xaenic/haneul-releases/releases/download/v1.7/Haneul-1.7.apk",
+  "sha256": "fa9899c040dd2599e279104a469dd20fea53a57a9bc94a5f03fee6a2fa68ce6f",
+  "size": 5059966,
+  "notes": "Casting to the app on your TV now works, and picking the TV opens the app on it straight away."
 }
