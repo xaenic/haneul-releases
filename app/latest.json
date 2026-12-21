@@ -1,8 +1,8 @@
 {
-  "versionCode": 1,
-  "versionName": "1.0",
-  "apk": "https://github.com/xaenic/haneul-releases/releases/download/v1.0/Haneul-1.0.apk",
-  "sha256": "21a1cfbd1a6dde25deaea8e840cab6309c9717bc74d32c1e7714f179f2b47d62",
-  "size": 5125623,
-  "notes": "Haneul 1.0: K-dramas, C-dramas, Thai, Japanese and Asian movies with English subtitles."
+  "versionCode": 2,
+  "versionName": "1.1",
+  "apk": "https://github.com/xaenic/haneul-releases/releases/download/v1.1/Haneul-1.1.apk",
+  "sha256": "ee513fd313b4e6505bd45400436d3b6eeb90a9ed8eb15c00c371f53a313739c2",
+  "size": 5147052,
+  "notes": "Western movies and TV series alongside your dramas, search across both, and clearer messages when a video server is down."
 }
