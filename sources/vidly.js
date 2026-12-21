@@ -106,6 +106,27 @@ function tmdbFromWikidata(tt, series) {
   return found;
 }
 
+/** Best first: English (or unlabelled) before other dubs, then by resolution; Auto counts as 1080p. */
+function rank(streams) {
+  function height(s) {
+    var m = /(\d{3,4})p/i.exec(s.server);
+    if (m) return parseInt(m[1], 10);
+    return /auto/i.test(s.server) || s.isHls ? 1080 : 0;
+  }
+  function foreign(s) {
+    var lang = s.server.split("·")[0];
+    return /hindi|portuguese|spanish|ukrainian|french|german|italian|russian|turkish|arabic|latam/i.test(lang) &&
+      !/english/i.test(lang) ? 1 : 0;
+  }
+  var seen = {};
+  return streams.map(function (s, i) { return { s: s, i: i }; })
+    .filter(function (x) { if (seen[x.s.url]) return false; seen[x.s.url] = true; return true; })
+    .sort(function (a, b) {
+      return foreign(a.s) - foreign(b.s) || height(b.s) - height(a.s) || a.i - b.i;
+    })
+    .map(function (x) { return x.s; });
+}
+
 function list(metas) { return (metas || []).map(media).filter(function (x) { return x; }); }
 
 /** Cinemeta catalog: kind movie|series, list top|imdbRating|year, with an optional genre and page. */
@@ -331,14 +352,15 @@ var source = {
       });
     }
 
+    var started = Date.now();
     var first = ask("");
     add(first);
-    // A couple of other servers as fallbacks, so a dead one doesn't stop playback.
+    // Every other server too (within ~14 s), so the best copy can go first and a dead one doesn't stop playback.
     var others = (first.servers || []).filter(function (s) { return !first.provider || s.id !== first.provider.id; });
-    for (var i = 0; i < others.length && out.length < 3; i++) {
+    for (var i = 0; i < others.length && out.length < 24 && Date.now() - started < 14000; i++) {
       try { add(ask(others[i].id)); } catch (e) { /* next */ }
     }
     if (!out.length) throw new Error("No server has this one yet.");
-    return out;
+    return rank(out).slice(0, 10);
   }
 };

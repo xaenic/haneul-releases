@@ -15,12 +15,12 @@
       "id": "vidly",
       "name": "Hollywood",
       "type": "anime",
-      "version": 3,
+      "version": 4,
       "file": "vidly.js",
       "catalog": true,
       "idMin": 1000000000,
       "idMax": 2147483647,
-      "sha256": "22f5177c32f2a296c4c935b2c2c32fa3c971ef0ad8ffac4c4be97be7e69bf8c7"
+      "sha256": "6164cd253434d7a796341ee9d2fe75d9b2a6edd076bf400ed920405305da7e4b"
     }
   ]
 }
