@@ -88,6 +88,24 @@ function extraOf(m) {
   };
 }
 
+/** Cinemeta lacks TMDB ids for some titles; Wikidata links IMDb ids to them. Cached. */
+function tmdbFromWikidata(tt, series) {
+  if (!/^tt\d+$/.test(tt || "")) return null;
+  var key = "wikidata:" + tt;
+  var cached = miru.cacheGet(key);
+  if (cached) return cached === "none" ? null : cached;
+  var found = null;
+  try {
+    var prop = series ? "P4983" : "P4947";
+    var q = 'SELECT ?v WHERE { ?i wdt:P345 "' + tt + '" ; wdt:' + prop + ' ?v } LIMIT 1';
+    var r = JSON.parse(miru.get("https://query.wikidata.org/sparql?format=json&query=" + miru.encode(q), { "Accept": "application/sparql-results+json" }));
+    var b = (r.results && r.results.bindings) || [];
+    if (b.length) found = b[0].v.value;
+  } catch (e) { found = null; }
+  miru.cacheSet(key, found || "none");
+  return found;
+}
+
 function list(metas) { return (metas || []).map(media).filter(function (x) { return x; }); }
 
 /** Cinemeta catalog: kind movie|series, list top|imdbRating|year, with an optional genre and page. */
@@ -280,8 +298,8 @@ var source = {
 
   streams: function (id, ep) {
     var m = meta(id);
-    var tmdb = m.moviedb_id;
-    if (!tmdb) throw new Error("This title has no player id yet.");
+    var tmdb = m.moviedb_id || tmdbFromWikidata(m.imdb_id || m.id, m.type === "series");
+    if (!tmdb) throw new Error("This title isn't available to stream yet.");
     var series = m.type === "series";
     var se = series ? String(ep.id).split(":") : null;
     var page = series ? PLAYER + "/watch/tv/" + tmdb + "/" + se[0] + "/" + se[1] : PLAYER + "/watch/movie/" + tmdb;
