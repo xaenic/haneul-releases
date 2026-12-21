@@ -127,6 +127,21 @@ function rank(streams) {
     .map(function (x) { return x.s; });
 }
 
+/** "More like this": popular titles of the same kind sharing the first genre (cached lists). */
+function similar(m, selfId) {
+  var genres = m.genres || m.genre || [];
+  if (!genres.length) return [];
+  try {
+    var kind = m.type === "series" ? "series" : "movie";
+    var others = list(catalog(kind, "top", { genre: genres[0] }, 1)).filter(function (x) { return x.id !== selfId; });
+    // Titles sharing more of the genres first; Cinemeta's popularity order breaks ties.
+    function shared(x) { return (x.genres || []).filter(function (g) { return genres.indexOf(g) >= 0; }).length; }
+    return others.map(function (x, i) { return { x: x, i: i, s: shared(x) }; })
+      .sort(function (a, b) { return b.s - a.s || a.i - b.i; })
+      .slice(0, 20).map(function (o) { return o.x; });
+  } catch (e) { return []; }
+}
+
 function list(metas) { return (metas || []).map(media).filter(function (x) { return x; }); }
 
 /** Cinemeta catalog: kind movie|series, list top|imdbRating|year, with an optional genre and page. */
@@ -295,6 +310,7 @@ var source = {
     var m = meta(id);
     var out = media(m);
     out.extra = extraOf(m);
+    out.recommendations = { nodes: similar(m, out.id).map(function (x) { return { mediaRecommendation: x }; }) };
     return out;
   },
 

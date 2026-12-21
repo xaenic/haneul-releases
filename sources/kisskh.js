@@ -99,6 +99,18 @@ function cinemeta(title, yr, movie) {
 
 function list(items) { return (items || []).filter(function (d) { return d && d.id; }).map(media); }
 
+/** KissKH's country filter numbers, by the codes the app shows. */
+var COUNTRY_FILTER = { KR: 2, CN: 1, JP: 3, HK: 4, TH: 5, TW: 7, PH: 8 };
+
+/** "More like this": popular titles of the same type from the same country. */
+function similar(m) {
+  try {
+    var country = COUNTRY_FILTER[m.countryOfOrigin] || 0;
+    return browseList({ type: m.format === "MOVIE" ? 2 : 1, country: country, order: 1 }).items
+      .filter(function (x) { return x.id !== m.id; }).slice(0, 20);
+  } catch (e) { return []; }
+}
+
 // filters: { page, type (0 all, 1 TV, 2 movie), country (0 all, 2 Korea, 1 China, 3 Japan, 5 Thailand, 7 Taiwan, 4 HK, 8 Philippines),
 //            status (0 all, 1 ongoing, 2 completed, 3 upcoming), order (1 popular, 2 last update, 3 release date) }
 function browseList(f) {
@@ -155,6 +167,7 @@ var source = {
       if (!isNaN(rating)) m.averageScore = Math.round(rating * 10);
       if (!m.description && cm.description) m.description = cm.description;
     }
+    m.recommendations = { nodes: similar(m).map(function (x) { return { mediaRecommendation: x }; }) };
     return m;
   },
 
