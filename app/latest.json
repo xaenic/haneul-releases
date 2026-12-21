@@ -1,8 +1,8 @@
 {
-  "versionCode": 6,
-  "versionName": "1.5",
-  "apk": "https://github.com/xaenic/haneul-releases/releases/download/v1.5/Haneul-1.5.apk",
-  "sha256": "574eba00cca9a67fd3ca1b111372f3cbd266fb59b940712bbfcbe8da5017080d",
-  "size": 5164024,
-  "notes": "Show pages open on episodes, next-episode countdown, unaired episodes hidden, and Back from Continue watching goes to the show."
+  "versionCode": 7,
+  "versionName": "1.6",
+  "apk": "https://github.com/xaenic/haneul-releases/releases/download/v1.6/Haneul-1.6.apk",
+  "sha256": "3139f199df4f7fe2a9527f4631f1de69376182f5ac841d3b188a71292171b31a",
+  "size": 5059910,
+  "notes": "Cast to the app on your TV like Netflix, a TV player you can use with the remote, smaller buttons, and an upright remote while casting."
 }
