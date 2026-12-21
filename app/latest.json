@@ -1,8 +1,8 @@
 {
-  "versionCode": 10,
-  "versionName": "1.9",
-  "apk": "https://github.com/xaenic/haneul-releases/releases/download/v1.9/Haneul-1.9.apk",
-  "sha256": "d6d6b220acb7606e7a6215f1091a5d9693b4ed70dc1ddd7845ccc52d3d75d82d",
-  "size": 5076638,
-  "notes": "Casting remote with volume, subtitles and Fit/Fill, subtitles borrowed from other sources, a live casting notification, and a thinner seek bar."
+  "versionCode": 11,
+  "versionName": "2.0",
+  "apk": "https://github.com/xaenic/haneul-releases/releases/download/v2.0/Haneul-2.0.apk",
+  "sha256": "919f5d998c10518acb86cfd304714b2a5d0e02d8952eb07cc4ef5b953b132a98",
+  "size": 5222903,
+  "notes": "More details on every title, gradient backgrounds, a cleaner casting remote, and instant update checks."
 }
