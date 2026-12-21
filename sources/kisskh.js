@@ -53,6 +53,50 @@ function media(d) {
   };
 }
 
+/** Cast, crew, ratings and more from a Cinemeta record, for the details page. */
+function extraOf(m) {
+  if (!m) return null;
+  function arr(v) { return !v ? [] : (Array.isArray(v) ? v : String(v).split(/,\s*/)); }
+  var trailer = (m.trailers || []).filter(function (t) { return t && t.source; })[0];
+  return {
+    cast: arr(m.cast).slice(0, 16),
+    directors: arr(m.director).slice(0, 4),
+    writers: arr(m.writer).slice(0, 4),
+    imdbRating: m.imdbRating || null,
+    runtime: m.runtime || null,
+    released: m.released ? String(m.released).slice(0, 10) : null,
+    releaseInfo: m.releaseInfo || null,
+    awards: m.awards || null,
+    country: m.country || null,
+    trailer: trailer ? trailer.source : null,
+    logo: m.logo || null,
+    imdbId: m.imdb_id || (/^tt\d+$/.test(m.id || "") ? m.id : null)
+  };
+}
+
+function norm(t) { return String(t || "").toLowerCase().replace(/[^a-z0-9]+/g, ""); }
+
+/** The same title on Cinemeta (exact name, year within one), or null. Cached. */
+function cinemeta(title, yr, movie) {
+  var kind = movie ? "movie" : "series";
+  var key = "cinemeta:" + kind + ":" + norm(title) + ":" + (yr || "");
+  var cached = miru.cacheGet(key);
+  if (cached) return cached === "none" ? null : JSON.parse(cached);
+  var found = null;
+  try {
+    var base = "https://v3-cinemeta.strem.io";
+    var metas = JSON.parse(miru.get(base + "/catalog/" + kind + "/top/search=" + miru.encode(title) + ".json", { "Accept": "application/json" })).metas || [];
+    var want = norm(title);
+    var hit = metas.filter(function (x) {
+      var y = year(x.releaseInfo);
+      return norm(x.name) === want && (!yr || !y || Math.abs(y - yr) <= 1);
+    })[0];
+    if (hit) found = JSON.parse(miru.get(base + "/meta/" + kind + "/" + hit.id + ".json", { "Accept": "application/json" })).meta || null;
+  } catch (e) { found = null; }
+  miru.cacheSet(key, found ? JSON.stringify(found) : "none");
+  return found;
+}
+
 function list(items) { return (items || []).filter(function (d) { return d && d.id; }).map(media); }
 
 // filters: { page, type (0 all, 1 TV, 2 movie), country (0 all, 2 Korea, 1 China, 3 Japan, 5 Thailand, 7 Taiwan, 4 HK, 8 Philippines),
@@ -103,6 +147,14 @@ var source = {
     var d = api("DramaList/Drama/" + id + "?isq=false");
     var m = media(d);
     m.episodes = d.episodesCount || (d.episodes || []).length || null;
+    var cm = cinemeta(m.title.english, m.seasonYear, m.format === "MOVIE");
+    if (cm) {
+      m.extra = extraOf(cm);
+      if (!m.genres.length) m.genres = cm.genres || cm.genre || [];
+      var rating = parseFloat(cm.imdbRating);
+      if (!isNaN(rating)) m.averageScore = Math.round(rating * 10);
+      if (!m.description && cm.description) m.description = cm.description;
+    }
     return m;
   },
 

@@ -4,23 +4,23 @@
       "id": "kisskh",
       "name": "KissKH",
       "type": "anime",
-      "version": 2,
+      "version": 3,
       "file": "kisskh.js",
       "catalog": true,
       "idMin": 0,
       "idMax": 999999999,
-      "sha256": "530088c7a8d61d7f815d346158eb59f62eea0d08ce397eaacc8cff601737d2fd"
+      "sha256": "8e415d9e06de1cbd5014f31cce9e1e6e82e21a56c9692a27ab196bedd295f62f"
     },
     {
       "id": "vidly",
       "name": "Hollywood",
       "type": "anime",
-      "version": 1,
+      "version": 2,
       "file": "vidly.js",
       "catalog": true,
       "idMin": 1000000000,
       "idMax": 2147483647,
-      "sha256": "7fe594d440332bf01218b8019ee18e6f30ca91d4d0ef08ba7fa2a4408b535484"
+      "sha256": "bd2233afccb86a539eb795baeb45827a75ea6a83675f6f8bf229684bd50689e1"
     }
   ]
 }

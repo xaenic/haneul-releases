@@ -67,6 +67,27 @@ function media(m) {
   };
 }
 
+/** Cast, crew, ratings and more from a Cinemeta record, for the details page. */
+function extraOf(m) {
+  if (!m) return null;
+  function arr(v) { return !v ? [] : (Array.isArray(v) ? v : String(v).split(/,\s*/)); }
+  var trailer = (m.trailers || []).filter(function (t) { return t && t.source; })[0];
+  return {
+    cast: arr(m.cast).slice(0, 16),
+    directors: arr(m.director).slice(0, 4),
+    writers: arr(m.writer).slice(0, 4),
+    imdbRating: m.imdbRating || null,
+    runtime: m.runtime || null,
+    released: m.released ? String(m.released).slice(0, 10) : null,
+    releaseInfo: m.releaseInfo || null,
+    awards: m.awards || null,
+    country: m.country || null,
+    trailer: trailer ? trailer.source : null,
+    logo: m.logo || null,
+    imdbId: m.imdb_id || (/^tt\d+$/.test(m.id || "") ? m.id : null)
+  };
+}
+
 function list(metas) { return (metas || []).map(media).filter(function (x) { return x; }); }
 
 /** Cinemeta catalog: kind movie|series, list top|imdbRating|year, with an optional genre and page. */
@@ -233,7 +254,9 @@ var source = {
 
   details: function (id) {
     var m = meta(id);
-    return media(m);
+    var out = media(m);
+    out.extra = extraOf(m);
+    return out;
   },
 
   search: function (q) {
