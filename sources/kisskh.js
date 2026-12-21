@@ -87,7 +87,7 @@ var source = {
       row("New episodes", function () { return list(api("DramaList/LastUpdate?ispc=false")); }),
       row("Popular K-dramas", function () { return browseList({ type: 1, country: 2, order: 1 }).items; }),
       row("Chinese dramas", function () { return browseList({ type: 1, country: 1, order: 1 }).items; }),
-      row("Movies", function () { return browseList({ type: 2, order: 1 }).items; }),
+      row("Asian movies", function () { return browseList({ type: 2, order: 1 }).items; }),
       row("Thai dramas", function () { return browseList({ type: 1, country: 5, order: 1 }).items; }),
       row("Japanese dramas", function () { return browseList({ type: 1, country: 3, order: 1 }).items; }),
       row("Coming soon", function () { return list(api("DramaList/Upcoming?ispc=false")); })
