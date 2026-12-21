@@ -1,8 +1,8 @@
 {
-  "versionCode": 2,
-  "versionName": "1.1",
-  "apk": "https://github.com/xaenic/haneul-releases/releases/download/v1.1/Haneul-1.1.apk",
-  "sha256": "ee513fd313b4e6505bd45400436d3b6eeb90a9ed8eb15c00c371f53a313739c2",
-  "size": 5147052,
-  "notes": "Western movies and TV series alongside your dramas, search across both, and clearer messages when a video server is down."
+  "versionCode": 3,
+  "versionName": "1.2",
+  "apk": "https://github.com/xaenic/haneul-releases/releases/download/v1.2/Haneul-1.2.apk",
+  "sha256": "6138f1cf1596d715711098ddf2b2840e9b0ad4a87e467b911f7fdf163282ba44",
+  "size": 5147180,
+  "notes": "Western, Home and Dramas tabs at the bottom, each with its own page."
 }
