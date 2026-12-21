@@ -1,8 +1,8 @@
 {
-  "versionCode": 4,
-  "versionName": "1.3",
-  "apk": "https://github.com/xaenic/haneul-releases/releases/download/v1.3/Haneul-1.3.apk",
-  "sha256": "497c2c02c47b5136dc25d7d9e0aecf9511ec61efb4040a17f32ec7c8abab817e",
-  "size": 5147348,
-  "notes": "Back keeps your place, time and battery in the player, Library editing, and updates that install themselves."
+  "versionCode": 5,
+  "versionName": "1.4",
+  "apk": "https://github.com/xaenic/haneul-releases/releases/download/v1.4/Haneul-1.4.apk",
+  "sha256": "8ab4681786c487f9ab212e0863100933e630a89abb9f980c0ab51cc7d02d8832",
+  "size": 5163888,
+  "notes": "Edit from Home (Edit button and long-press to remove), cast button on every screen with a Playing-on-TV bar, and one-page titles on TV."
 }
