@@ -1,0 +1,13 @@
+{
+  "sources": [
+    {
+      "id": "kisskh",
+      "name": "KissKH",
+      "type": "anime",
+      "version": 1,
+      "file": "kisskh.js",
+      "catalog": true,
+      "sha256": "c43b879cbf8be64e69969379fca8de8f773d0d3830d4b1a34d81281f428f29a3"
+    }
+  ]
+}
