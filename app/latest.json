@@ -1,8 +1,8 @@
 {
-  "versionCode": 11,
-  "versionName": "2.0",
-  "apk": "https://github.com/xaenic/haneul-releases/releases/download/v2.0/Haneul-2.0.apk",
-  "sha256": "919f5d998c10518acb86cfd304714b2a5d0e02d8952eb07cc4ef5b953b132a98",
-  "size": 5222903,
-  "notes": "More details on every title, gradient backgrounds, a cleaner casting remote, and instant update checks."
+  "versionCode": 12,
+  "versionName": "2.1",
+  "apk": "https://github.com/xaenic/haneul-releases/releases/download/v2.1/Haneul-2.1.apk",
+  "sha256": "fd60b4ccf4902f7449326a383246520808442e2a00eef8c2348c163e016951a6",
+  "size": 5242035,
+  "notes": "Sleep timer, mark episodes watched, tap cast to find their titles, More like this, recent searches, and a KissOppa backup source."
 }
