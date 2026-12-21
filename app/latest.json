@@ -1,8 +1,8 @@
 {
-  "versionCode": 8,
-  "versionName": "1.7",
-  "apk": "https://github.com/xaenic/haneul-releases/releases/download/v1.7/Haneul-1.7.apk",
-  "sha256": "fa9899c040dd2599e279104a469dd20fea53a57a9bc94a5f03fee6a2fa68ce6f",
-  "size": 5059966,
-  "notes": "Casting to the app on your TV now works, and picking the TV opens the app on it straight away."
+  "versionCode": 9,
+  "versionName": "1.8",
+  "apk": "https://github.com/xaenic/haneul-releases/releases/download/v1.8/Haneul-1.8.apk",
+  "sha256": "8aa5603ad99d114415168446bc840a5b45cd9485707f697f4a1b68f480f4220b",
+  "size": 5060062,
+  "notes": "Casting keeps going when you leave the app, with a live notification you can control it from."
 }
