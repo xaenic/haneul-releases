@@ -1,8 +1,8 @@
 {
-  "versionCode": 13,
-  "versionName": "2.2",
-  "apk": "https://github.com/xaenic/haneul-releases/releases/download/v2.2/Haneul-2.2.apk",
-  "sha256": "dde9e1546bed433cf597e0eedcf4829a5121f725ecf67f2be7a7acd903958aa8",
-  "size": 5242147,
-  "notes": "Subtitles from OpenSubtitles: found automatically when a title has none, plus Find subtitles in the player to pick a language and file."
+  "versionCode": 14,
+  "versionName": "2.3",
+  "apk": "https://github.com/xaenic/haneul-releases/releases/download/v2.3/Haneul-2.3.apk",
+  "sha256": "29f6ef7ad37b8e620841a68a44c41ef19bcfc9b721659e97169aceeff3681370",
+  "size": 5242327,
+  "notes": "Fixes movies that wouldn't play, like The Overnight."
 }
