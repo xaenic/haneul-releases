@@ -142,6 +142,12 @@ function similar(m, selfId) {
   } catch (e) { return []; }
 }
 
+/** Most servers want vidly as the referrer; some CDNs refuse any request that names it (429). */
+function headersFor(url) {
+  if (/hakunaymatata\.com/i.test(url)) return { "User-Agent": miru.browserUA };
+  return { "Referer": PLAYER + "/", "Origin": PLAYER, "User-Agent": miru.browserUA };
+}
+
 function list(metas) { return (metas || []).map(media).filter(function (x) { return x; }); }
 
 /** Cinemeta catalog: kind movie|series, list top|imdbRating|year, with an optional genre and page. */
@@ -362,7 +368,7 @@ var source = {
           server: (s.label || (answer.provider && answer.provider.label) || "Server") + (s.quality ? " " + s.quality : ""),
           url: s.url,
           isHls: s.type === "hls" || /\.m3u8/i.test(s.url),
-          headers: { "Referer": PLAYER + "/", "Origin": PLAYER, "User-Agent": miru.browserUA },
+          headers: headersFor(s.url),
           tracks: subs
         });
       });
