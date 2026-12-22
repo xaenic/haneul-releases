@@ -1,8 +1,8 @@
 {
-  "versionCode": 14,
-  "versionName": "2.3",
-  "apk": "https://github.com/xaenic/haneul-releases/releases/download/v2.3/Haneul-2.3.apk",
-  "sha256": "29f6ef7ad37b8e620841a68a44c41ef19bcfc9b721659e97169aceeff3681370",
-  "size": 5242327,
-  "notes": "Fixes movies that wouldn't play, like The Overnight."
+  "versionCode": 15,
+  "versionName": "2.4",
+  "apk": "https://github.com/xaenic/haneul-releases/releases/download/v2.4/Haneul-2.4.apk",
+  "sha256": "e0456c4ad4112b377fc1510a303eaea2bce9bb1c71fc98f8be05bb74cb898bb0",
+  "size": 5242427,
+  "notes": "Pick several genres in Search, and Search keeps loading more results when you scroll."
 }
