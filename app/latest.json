@@ -1,8 +1,8 @@
 {
-  "versionCode": 12,
-  "versionName": "2.1",
-  "apk": "https://github.com/xaenic/haneul-releases/releases/download/v2.1/Haneul-2.1.apk",
-  "sha256": "fd60b4ccf4902f7449326a383246520808442e2a00eef8c2348c163e016951a6",
-  "size": 5242035,
-  "notes": "Sleep timer, mark episodes watched, tap cast to find their titles, More like this, recent searches, and a KissOppa backup source."
+  "versionCode": 13,
+  "versionName": "2.2",
+  "apk": "https://github.com/xaenic/haneul-releases/releases/download/v2.2/Haneul-2.2.apk",
+  "sha256": "dde9e1546bed433cf597e0eedcf4829a5121f725ecf67f2be7a7acd903958aa8",
+  "size": 5242147,
+  "notes": "Subtitles from OpenSubtitles: found automatically when a title has none, plus Find subtitles in the player to pick a language and file."
 }
