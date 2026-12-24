@@ -1,6 +1,7 @@
 // Western movies and TV for Haneul.
 // Catalog: Cinemeta, Stremio's public catalog API (posters, backgrounds, seasons and episodes).
-// Streams and subtitles: vidly.pro's player, the same requests its web player makes.
+// Streams and subtitles: vidly.pro's player, the same requests its web player makes; more servers
+// from vidrift (multi-audio), DeVideoSRC (German) and Frembed (French), read with plain requests.
 //
 // Ids: Cinemeta titles are IMDb titles, so an id is the IMDb number plus an offset that keeps it
 // clear of KissKH's ids: movies from 1,000,000,000 and series from 1,500,000,000.
@@ -142,11 +143,18 @@ function similar(m, selfId) {
   } catch (e) { return []; }
 }
 
-/** Most servers want vidly as the referrer; some CDNs refuse any request that names it (429). */
-function headersFor(url) {
-  if (/hakunaymatata\.com/i.test(url)) return { "User-Agent": miru.browserUA };
+/**
+ * Most servers want vidly as the referrer; some CDNs refuse any request that names it (429).
+ * Copies from the file hosts behind DeVideoSRC and Frembed want their own player as the referrer
+ * (dropcdn answers 403 without one), so those pass it as [referer].
+ */
+function headersFor(url, referer) {
+  if (referer) return { "Referer": referer, "Origin": referer.replace(/\/$/, ""), "User-Agent": miru.browserUA };
+  if (/hakunaymatata\.com|darkbright6\.top|z3hv8kd\.site/i.test(url)) return { "User-Agent": miru.browserUA };
   return { "Referer": PLAYER + "/", "Origin": PLAYER, "User-Agent": miru.browserUA };
 }
+
+function origin(url) { var m = /^(https?:\/\/[^\/]+)/i.exec(url || ""); return m ? m[1] : ""; }
 
 function list(metas) { return (metas || []).map(media).filter(function (x) { return x; }); }
 
@@ -275,6 +283,132 @@ function pickSubtitles(list) {
   return out.slice(0, 14).map(function (s, i) { return { url: s.url, lang: s.lang, label: s.label, isDefault: i === 0 && s.lang === "en" }; });
 }
 
+// ---- more servers: the embed players streambert lists, where plain requests reach the video ----
+
+/**
+ * vidrift (embed.vidrift.net) writes its "BigBang" copy straight into the player page: one HLS
+ * playlist with several dubbed audio tracks and subtitles. The page only answers a request that
+ * says it is loading a frame, as a browser does for an iframe. Its other servers need a session
+ * cookie and are left out.
+ */
+function vidrift(tmdb, series, se) {
+  var page = "https://embed.vidrift.net/embed/" + (series ? "tv/" + tmdb + "/" + se[0] + "/" + se[1] : "movie/" + tmdb);
+  var html = miru.get(page, { "User-Agent": miru.browserUA, "Accept": "text/html", "Sec-Fetch-Dest": "iframe", "Sec-Fetch-Mode": "navigate", "Sec-Fetch-Site": "cross-site" });
+  var meta = objectAfter(html, "embedMeta = ");
+  if (!meta || !meta.bigbangUrl) return [];
+  var subs = pickSubtitles((meta.bigbangSubtitles || []).map(function (s) {
+    var label = String(s.label || s.lang || "").replace(/\s*·.*$/, "");
+    return { url: s.url, lang: String(s.lang || "").split("-")[0], label: label, group: label };
+  }));
+  var out = [{ server: "BigBang · Multi-audio", url: meta.bigbangUrl, isHls: true, headers: headersFor(meta.bigbangUrl), tracks: subs }];
+  if (meta.bigbangFallback && meta.bigbangFallback !== meta.bigbangUrl)
+    out.push({ server: "BigBang 2 · Multi-audio", url: meta.bigbangFallback, isHls: true, headers: headersFor(meta.bigbangFallback), tracks: subs });
+  return out;
+}
+
+/** The JSON object that follows [marker] in a page (strings may hold braces). */
+function objectAfter(text, marker) {
+  var at = text.indexOf(marker);
+  if (at < 0) return null;
+  var start = text.indexOf("{", at), depth = 0, quoted = false;
+  for (var i = start; i >= 0 && i < text.length; i++) {
+    var ch = text.charAt(i);
+    if (quoted) { if (ch === "\\") i++; else if (ch === '"') quoted = false; continue; }
+    if (ch === '"') quoted = true;
+    else if (ch === "{") depth++;
+    else if (ch === "}" && --depth === 0) {
+      try { return JSON.parse(text.slice(start, i + 1)); } catch (e) { return null; }
+    }
+  }
+  return null;
+}
+
+/**
+ * Pages packed with Dean Edwards' packer ("eval(function(p,a,c,k,e,d)..."), a public word-table
+ * compression that tools such as yt-dlp read back the same way. Returns every unpacked script.
+ */
+function unpackAll(html) {
+  var re = /\}\('((?:[^'\\]|\\[\s\S])*)',\s*(\d+),\s*(\d+),\s*'((?:[^'\\]|\\[\s\S])*)'\.split\('\|'\)/g, m, out = [];
+  while ((m = re.exec(html))) {
+    var p = m[1], a = parseInt(m[2], 10), c = parseInt(m[3], 10), k = m[4].split("|");
+    var word = function (n) { return (n < a ? "" : word(Math.floor(n / a))) + ((n = n % a) > 35 ? String.fromCharCode(n + 29) : n.toString(36)); };
+    var dict = {};
+    while (c--) dict[word(c)] = k[c] || word(c);
+    out.push(p.replace(/\b\w+\b/g, function (w) { return dict.hasOwnProperty(w) ? dict[w] : w; }).replace(/\\'/g, "'"));
+  }
+  return out;
+}
+
+/** The video link inside a packed file-host page: an HLS playlist (dropload, supervideo, uqload) or mixdrop's MP4. */
+function packedVideo(html) {
+  var scripts = unpackAll(html);
+  for (var i = 0; i < scripts.length; i++) {
+    var hls = /file\s*:\s*"(https?:\/\/[^"]+\.m3u8[^"]*)"/.exec(scripts[i]);
+    if (hls) return { url: hls[1], isHls: true };
+    var mp4 = /MDCore\.wurl\s*=\s*"([^"]+)"/.exec(scripts[i]);
+    if (mp4) return { url: mp4[1].indexOf("//") === 0 ? "https:" + mp4[1] : mp4[1], isHls: false };
+  }
+  return null;
+}
+
+/** Reads one file-host page and returns a stream, or null. */
+function fileHost(embed, referer, label) {
+  var html = miru.get(embed, { "User-Agent": miru.browserUA, "Referer": referer });
+  var v = packedVideo(html);
+  if (!v) return null;
+  return { server: label, url: v.url, isHls: v.isHls, headers: headersFor(v.url, origin(embed) + "/"), tracks: [] };
+}
+
+var HOST_NAMES = { "dropload.io": "Dropload", "supervideo.tv": "SuperVideo", "mixdrop.ag": "Mixdrop", "uqload": "Uqload" };
+
+/**
+ * DeVideoSRC (German dubs, by IMDb id): its page carries a signed token, /api/resolve turns it into
+ * file-host players. Dropload, SuperVideo and Mixdrop read plainly; DoodStream shows a Turnstile
+ * check and is left out.
+ */
+function devideosrc(tt, series, se, deadline) {
+  if (!/^tt\d+$/.test(tt || "")) return [];
+  var base = "https://devideosrc.co";
+  var page = base + (series ? "/custom/serial/" + tt + "/" + se[0] + "/" + se[1] : "/custom/movie/" + tt);
+  var html = miru.get(page, { "User-Agent": miru.browserUA });
+  function attr(name) { var m = new RegExp('data-' + name + '="([^"]*)"').exec(html); return m ? m[1] : null; }
+  var tokenValue = attr("resolve-token");
+  if (!tokenValue) return [];
+  var body = JSON.stringify({ type: attr("type"), id: attr("id"), season: attr("season"), episode: attr("episode"), mode: attr("mode") || "custom", token: tokenValue });
+  var answer = JSON.parse(miru.post(base + (attr("resolve-endpoint") || "/api/resolve"), body, { "User-Agent": miru.browserUA, "Referer": page, "Origin": base }));
+  var out = [];
+  (answer.sources || []).forEach(function (s) {
+    var name = HOST_NAMES[s.name];
+    if (!name || !s.url || Date.now() > deadline) return;
+    try { var st = fileHost(s.url, base + "/", "German · " + name); if (st) out.push(st); } catch (e) { /* next */ }
+  });
+  return out;
+}
+
+/**
+ * Frembed (French dubs, by TMDB id): /api/films or /api/series lists file-host players; each entry
+ * redirects to the player page. Uqload reads plainly; Voe and Netu hide the link in obfuscated
+ * script and DoodStream shows a Turnstile check, so those are left out.
+ */
+function frembed(tmdb, series, se, deadline) {
+  var base = "https://frembed.blog";
+  var page = series ? base + "/series?id=" + tmdb + "&sa=" + se[0] + "&epi=" + se[1] : base + "/films?id=" + tmdb;
+  var api = series ? base + "/api/series?id=" + tmdb + "&sa=" + se[0] + "&epi=" + se[1] + "&idType=tmdb" : base + "/api/films?id=" + tmdb + "&idType=tmdb";
+  var info = JSON.parse(miru.get(api, { "User-Agent": miru.browserUA, "Referer": page, "Accept": "application/json" }));
+  var out = [];
+  (info.links || []).forEach(function (l) {
+    var slug = l && l.host && l.host.slug;
+    if (!HOST_NAMES[slug] || !l.url || Date.now() > deadline) return;
+    try {
+      var embed = miru.finalUrl(base + l.url, { "User-Agent": miru.browserUA, "Referer": page });
+      if (embed.indexOf(base) === 0) return;
+      var st = fileHost(embed, base + "/", "French · " + HOST_NAMES[slug]);
+      if (st) out.push(st);
+    } catch (e) { /* next */ }
+  });
+  return out;
+}
+
 var source = {
   /** Rows for the home screen. */
   home: function () {
@@ -345,12 +479,16 @@ var source = {
     if (!tmdb) throw new Error("This title isn't available to stream yet.");
     var series = m.type === "series";
     var se = series ? String(ep.id).split(":") : null;
+    var tt = m.imdb_id || (/^tt\d+$/.test(m.id || "") ? m.id : null);
     var page = series ? PLAYER + "/watch/tv/" + tmdb + "/" + se[0] + "/" + se[1] : PLAYER + "/watch/movie/" + tmdb;
-    var t = token(page);
     var base = { kind: series ? "tv" : "movie", tmdb: tmdb, s: series ? se[0] : null, e: series ? se[1] : null };
+    var started = Date.now();
+    var out = [], subs = [], t = null, first = null;
+    function more(fn) { try { out = out.concat(fn() || []); } catch (e) { /* that player is down */ } }
 
-    var subs = [];
-    try {
+    try { t = token(page); } catch (e) { /* vidly is down: the other players can still answer */ }
+
+    if (t) try {
       var sub = JSON.parse(miru.get(PLAYER + "/api/subtitles?" + query({ kind: base.kind, tmdb: tmdb, s: base.s, e: base.e }), headers(page)));
       subs = pickSubtitles(sub.subtitles);
     } catch (e) { /* plays without subtitles */ }
@@ -360,7 +498,6 @@ var source = {
       return decode(miru.get(PLAYER + "/api/sources?" + query(params), headers(page)));
     }
 
-    var out = [];
     function add(answer) {
       (answer.streams || []).forEach(function (s) {
         if (!s || !s.url || s.manualOnly) return;
@@ -374,15 +511,22 @@ var source = {
       });
     }
 
-    var started = Date.now();
-    var first = ask("");
-    add(first);
-    // Every other server too (within ~14 s), so the best copy can go first and a dead one doesn't stop playback.
-    var others = (first.servers || []).filter(function (s) { return !first.provider || s.id !== first.provider.id; });
-    for (var i = 0; i < others.length && out.length < 24 && Date.now() - started < 14000; i++) {
+    if (t) try { first = ask(""); add(first); } catch (e) { first = null; }
+    // vidrift's multi-audio copy: one request, so it comes before vidly's slower servers.
+    more(function () { return vidrift(tmdb, series, se); });
+    // Every other vidly server too (within ~9 s), so the best copy can go first and a dead one doesn't stop playback.
+    var others = first ? (first.servers || []).filter(function (s) { return !first.provider || s.id !== first.provider.id; }) : [];
+    for (var i = 0; i < others.length && out.length < 24 && Date.now() - started < 9000; i++) {
       try { add(ask(others[i].id)); } catch (e) { /* next */ }
     }
+    // German and French dubs from DeVideoSRC and Frembed, within ~20 s in all.
+    more(function () { return devideosrc(tt, series, se, Math.min(Date.now() + 6000, started + 16000)); });
+    more(function () { return frembed(tmdb, series, se, Math.min(Date.now() + 6000, started + 20000)); });
     if (!out.length) throw new Error("No server has this one yet.");
-    return rank(out).slice(0, 10);
+    // The best ten, plus up to four dubs so the German and French copies stay reachable.
+    var ranked = rank(out);
+    var dubbed = /^(german|french) ·/i;
+    var best = ranked.filter(function (s) { return !dubbed.test(s.server); }).slice(0, 10);
+    return best.concat(ranked.filter(function (s) { return dubbed.test(s.server); }).slice(0, 4));
   }
 };
