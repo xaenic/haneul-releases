@@ -1,8 +1,8 @@
 {
-  "versionCode": 17,
-  "versionName": "2.6",
-  "apk": "https://github.com/xaenic/haneul-releases/releases/download/v2.6/Haneul-2.6.apk",
+  "versionCode": 18,
+  "versionName": "2.7",
+  "apk": "https://github.com/xaenic/haneul-releases/releases/download/v2.7/Haneul-2.7.apk",
   "sha256": "efdc61393eaf5675a1d37e9b73f7f68e61d154819f41145d1b7c5bd41572ee42",
   "size": 5258995,
-  "notes": "Find subtitles from the casting remote. On the TV, menus and the Find subtitles window no longer close by themselves."
+  "notes": "Featured hero with trailer previews, Moments and clips, subtitle style and sync, PiP, autoplay countdown, offline downloads, new-episode alerts, stats, lists, backup, ratings, new icon, themes, animations."
 }
