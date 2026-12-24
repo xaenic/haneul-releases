@@ -1,8 +1,8 @@
 {
-  "versionCode": 15,
-  "versionName": "2.4",
-  "apk": "https://github.com/xaenic/haneul-releases/releases/download/v2.4/Haneul-2.4.apk",
-  "sha256": "e0456c4ad4112b377fc1510a303eaea2bce9bb1c71fc98f8be05bb74cb898bb0",
-  "size": 5242427,
-  "notes": "Pick several genres in Search, and Search keeps loading more results when you scroll."
+  "versionCode": 16,
+  "versionName": "2.5",
+  "apk": "https://github.com/xaenic/haneul-releases/releases/download/v2.5/Haneul-2.5.apk",
+  "sha256": "9d84778ac5c0cc7f69bd91ee7be0f94f4d8c69db54c7b6b6529925f207ff5cc0",
+  "size": 5242519,
+  "notes": "Find subtitles is always in the subtitle menu, even when the video has its own. K-dramas without an IMDb match search by name."
 }
