@@ -1,8 +1,8 @@
 {
-  "versionCode": 18,
-  "versionName": "2.7",
-  "apk": "https://github.com/xaenic/haneul-releases/releases/download/v2.7/Haneul-2.7.apk",
-  "sha256": "f12e82f6331cad1cb0e5e84e906adacfed65c55af19db8da6c8a61ade6733828",
-  "size": 5713391,
-  "notes": "Featured hero with trailer previews, Moments and clips, subtitle style and sync, PiP, autoplay countdown, offline downloads, new-episode alerts, stats, lists, backup, ratings, new icon, themes, animations, more Western servers."
+  "versionCode": 19,
+  "versionName": "2.8",
+  "apk": "https://github.com/xaenic/haneul-releases/releases/download/v2.8/Haneul-2.8.apk",
+  "sha256": "a9e31b014e0ed9f7ee6b95b4d10fa6bb8b3c62167a5ac9e93262bb30a7a2c574",
+  "size": 6157147,
+  "notes": "Whole new night-sky design: new Home with Top 10, Tonight's pick and more, floating nav bar, new icon and launch animation."
 }
