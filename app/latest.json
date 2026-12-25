@@ -1,8 +1,8 @@
 {
-  "versionCode": 19,
-  "versionName": "2.8",
-  "apk": "https://github.com/xaenic/haneul-releases/releases/download/v2.8/Haneul-2.8.apk",
-  "sha256": "a9e31b014e0ed9f7ee6b95b4d10fa6bb8b3c62167a5ac9e93262bb30a7a2c574",
-  "size": 6157147,
-  "notes": "Whole new night-sky design: new Home with Top 10, Tonight's pick and more, floating nav bar, new icon and launch animation."
+  "versionCode": 20,
+  "versionName": "2.9",
+  "apk": "https://github.com/xaenic/haneul-releases/releases/download/v2.9/Haneul-2.9.apk",
+  "sha256": "c967ed614ecd225cacc9e2c9bf72f9165d49533bac2dc6ff65754779d3828fc2",
+  "size": 6157195,
+  "notes": "Every shelf now has a clear View all button and a View all card at the end of the row."
 }
