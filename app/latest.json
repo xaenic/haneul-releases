@@ -1,8 +1,8 @@
 {
-  "versionCode": 23,
-  "versionName": "3.2",
-  "apk": "https://github.com/xaenic/haneul-releases/releases/download/v3.2/Haneul-3.2.apk",
-  "sha256": "64d5a7c692afb92f877df2d32e987072aeeeffceea669d285223c47f0ce79748",
-  "size": 7066834,
-  "notes": "New animated intro (shooting star draws the H) and a Disclaimer in Settings."
+  "versionCode": 24,
+  "versionName": "3.3",
+  "apk": "https://github.com/xaenic/haneul-releases/releases/download/v3.3/Haneul-3.3.apk",
+  "sha256": "561308c2262bcebd993ac8e9be321098949ef90b6ad5eae0d2d7fd8986cd0e26",
+  "size": 7066910,
+  "notes": "Fixed Zoom: on movies with black bars built into the picture, Zoom now crops in to fill the screen. Remote reads Fit / Zoom / Stretch."
 }
