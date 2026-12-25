@@ -1,8 +1,8 @@
 {
-  "versionCode": 21,
-  "versionName": "3.0",
-  "apk": "https://github.com/xaenic/haneul-releases/releases/download/v3.0/Haneul-3.0.apk",
-  "sha256": "0a3f4ee058bc4ec36ff055af6a10b693bc718a48271eb6afa46de6f7e4e08816",
-  "size": 6190195,
-  "notes": "New Dramas and Western tabs, and a proper movie page (no more Episode 1 for movies)."
+  "versionCode": 22,
+  "versionName": "3.1",
+  "apk": "https://github.com/xaenic/haneul-releases/releases/download/v3.1/Haneul-3.1.apk",
+  "sha256": "4c07cd4fbd692e139e32ff834487067c7161571cd9848602dd268eb84d9c733a",
+  "size": 7067702,
+  "notes": "Season picker, cast pages, IMDb/RT/Metacritic ratings, IMDb and Letterboxd import, widget, app lock, profiles with Kids, Google TV row, voice search, data saver."
 }
