@@ -1,8 +1,8 @@
 {
-  "versionCode": 22,
-  "versionName": "3.1",
-  "apk": "https://github.com/xaenic/haneul-releases/releases/download/v3.1/Haneul-3.1.apk",
-  "sha256": "4c07cd4fbd692e139e32ff834487067c7161571cd9848602dd268eb84d9c733a",
-  "size": 7067702,
-  "notes": "Season picker, cast pages, IMDb/RT/Metacritic ratings, IMDb and Letterboxd import, widget, app lock, profiles with Kids, Google TV row, voice search, data saver."
+  "versionCode": 23,
+  "versionName": "3.2",
+  "apk": "https://github.com/xaenic/haneul-releases/releases/download/v3.2/Haneul-3.2.apk",
+  "sha256": "64d5a7c692afb92f877df2d32e987072aeeeffceea669d285223c47f0ce79748",
+  "size": 7066834,
+  "notes": "New animated intro (shooting star draws the H) and a Disclaimer in Settings."
 }
