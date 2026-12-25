@@ -1,8 +1,8 @@
 {
-  "versionCode": 24,
-  "versionName": "3.3",
-  "apk": "https://github.com/xaenic/haneul-releases/releases/download/v3.3/Haneul-3.3.apk",
-  "sha256": "561308c2262bcebd993ac8e9be321098949ef90b6ad5eae0d2d7fd8986cd0e26",
-  "size": 7066910,
-  "notes": "Fixed Zoom: on movies with black bars built into the picture, Zoom now crops in to fill the screen. Remote reads Fit / Zoom / Stretch."
+  "versionCode": 25,
+  "versionName": "3.4",
+  "apk": "https://github.com/xaenic/haneul-releases/releases/download/v3.4/Haneul-3.4.apk",
+  "sha256": "d2f771cae76a05dfb0414f771d844e5d06521f9b16e346e3906876053782925c",
+  "size": 7067054,
+  "notes": "New animated loaders everywhere: rising-star mark, player loading steps, comet spinners, aurora progress bars."
 }
