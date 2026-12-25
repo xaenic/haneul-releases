@@ -1,8 +1,8 @@
 {
-  "versionCode": 25,
-  "versionName": "3.4",
-  "apk": "https://github.com/xaenic/haneul-releases/releases/download/v3.4/Haneul-3.4.apk",
-  "sha256": "d2f771cae76a05dfb0414f771d844e5d06521f9b16e346e3906876053782925c",
-  "size": 7067054,
-  "notes": "New animated loaders everywhere: rising-star mark, player loading steps, comet spinners, aurora progress bars."
+  "versionCode": 26,
+  "versionName": "3.5",
+  "apk": "https://github.com/xaenic/haneul-releases/releases/download/v3.5/Haneul-3.5.apk",
+  "sha256": "6f5cd17c65378525bb33c31c0516985c873d5424a99f68d6dbaf62e222ea91e4",
+  "size": 7067098,
+  "notes": "Tap the current tab to jump to the top and reload."
 }
