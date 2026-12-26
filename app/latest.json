@@ -1,8 +1,8 @@
 {
-  "versionCode": 26,
-  "versionName": "3.5",
-  "apk": "https://github.com/xaenic/haneul-releases/releases/download/v3.5/Haneul-3.5.apk",
-  "sha256": "6f5cd17c65378525bb33c31c0516985c873d5424a99f68d6dbaf62e222ea91e4",
-  "size": 7067098,
-  "notes": "Tap the current tab to jump to the top and reload."
+  "versionCode": 27,
+  "versionName": "3.6",
+  "apk": "https://github.com/xaenic/haneul-releases/releases/download/v3.6/Haneul-3.6.apk",
+  "sha256": "4914b6a915292cf5f80779e00af770ae24dc643df5c544df0d1e66c6f739c74f",
+  "size": 7198770,
+  "notes": "Year in review, badges, Up next queue, spin the wheel, mood picker, collections, airing schedule, dual subtitles, volume boost and night mode, binge mode and more."
 }
