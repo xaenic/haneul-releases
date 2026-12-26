@@ -1,8 +1,8 @@
 {
-  "versionCode": 27,
-  "versionName": "3.6",
-  "apk": "https://github.com/xaenic/haneul-releases/releases/download/v3.6/Haneul-3.6.apk",
-  "sha256": "4914b6a915292cf5f80779e00af770ae24dc643df5c544df0d1e66c6f739c74f",
-  "size": 7198770,
-  "notes": "Year in review, badges, Up next queue, spin the wheel, mood picker, collections, airing schedule, dual subtitles, volume boost and night mode, binge mode and more."
+  "versionCode": 28,
+  "versionName": "3.7",
+  "apk": "https://github.com/xaenic/haneul-releases/releases/download/v3.7/Haneul-3.7.apk",
+  "sha256": "88c4de972cb2bbd7b30f61128504a191304c033f12039b8d16a409753996fd7d",
+  "size": 7198826,
+  "notes": "The skip button only appears when the episode has real intro, recap or ending times."
 }
