@@ -1,8 +1,8 @@
 {
-  "versionCode": 29,
-  "versionName": "3.8",
-  "apk": "https://github.com/xaenic/haneul-releases/releases/download/v3.8/Haneul-3.8.apk",
-  "sha256": "86275a990fd717b02c52aaf2684ecbd3b1a5bfe654dfff8f4f8c1ce27bbe051e",
-  "size": 7185863,
-  "notes": "Skip button works with the TV remote and from the phone remote; new casting screen with the poster and a glow; casting notification is now a full media player."
+  "versionCode": 30,
+  "versionName": "3.9",
+  "apk": "https://github.com/xaenic/haneul-releases/releases/download/v3.9/Haneul-3.9.apk",
+  "sha256": "f53d123a017da50b7d55f08fcfff7c44b0060ebd3a5abb1ec985b38babc4d8b3",
+  "size": 7202499,
+  "notes": "Netflix-style TV controls with side panels; subtitle position on phone, TV and from the casting remote."
 }
