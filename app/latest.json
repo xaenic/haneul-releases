@@ -1,8 +1,8 @@
 {
-  "versionCode": 30,
-  "versionName": "3.9",
-  "apk": "https://github.com/xaenic/haneul-releases/releases/download/v3.9/Haneul-3.9.apk",
-  "sha256": "f53d123a017da50b7d55f08fcfff7c44b0060ebd3a5abb1ec985b38babc4d8b3",
-  "size": 7202499,
-  "notes": "Netflix-style TV controls with side panels; subtitle position on phone, TV and from the casting remote."
+  "versionCode": 31,
+  "versionName": "4.0",
+  "apk": "https://github.com/xaenic/haneul-releases/releases/download/v4.0/Haneul-4.0.apk",
+  "sha256": "ce48209ce1929d270ad72100f8b761ece6f8b2a773f62cb81d907feb5cea41c5",
+  "size": 7202567,
+  "notes": "New Disney+-style casting remote: clear glowing poster on top, controls below."
 }
