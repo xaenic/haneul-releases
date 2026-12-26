@@ -1,8 +1,8 @@
 {
-  "versionCode": 28,
-  "versionName": "3.7",
-  "apk": "https://github.com/xaenic/haneul-releases/releases/download/v3.7/Haneul-3.7.apk",
-  "sha256": "88c4de972cb2bbd7b30f61128504a191304c033f12039b8d16a409753996fd7d",
-  "size": 7198826,
-  "notes": "The skip button only appears when the episode has real intro, recap or ending times."
+  "versionCode": 29,
+  "versionName": "3.8",
+  "apk": "https://github.com/xaenic/haneul-releases/releases/download/v3.8/Haneul-3.8.apk",
+  "sha256": "86275a990fd717b02c52aaf2684ecbd3b1a5bfe654dfff8f4f8c1ce27bbe051e",
+  "size": 7185863,
+  "notes": "Skip button works with the TV remote and from the phone remote; new casting screen with the poster and a glow; casting notification is now a full media player."
 }
