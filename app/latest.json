@@ -1,8 +1,8 @@
 {
-  "versionCode": 32,
-  "versionName": "4.1",
-  "apk": "https://github.com/xaenic/haneul-releases/releases/download/v4.1/Haneul-4.1.apk",
-  "sha256": "b75c83c252ce1c3e6b221629909bb4de03fc004bdc10c3b8eacaaa29a226a319",
-  "size": 7202611,
-  "notes": "Casting: subtitle size, colour, background, position and delay now apply on the TV."
+  "versionCode": 33,
+  "versionName": "4.2",
+  "apk": "https://github.com/xaenic/haneul-releases/releases/download/v4.2/Haneul-4.2.apk",
+  "sha256": "cd47191996f21516f0909b1e1a7ac8f75ede2481b3ece064b08def14ff9fc835",
+  "size": 7219107,
+  "notes": "New Netflix-style TV look: slim icon menu that opens on focus, the title you're on fills the screen behind the rows, rows that stay in place, and a clear white focus outline."
 }
