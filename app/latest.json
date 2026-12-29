@@ -1,8 +1,8 @@
 {
-  "versionCode": 34,
-  "versionName": "4.3",
-  "apk": "https://github.com/xaenic/haneul-releases/releases/download/v4.3/Haneul-4.3.apk",
-  "sha256": "a15b89028718dd47cd8797d820dae3771eb7ec5458285665b26264cd56af42a6",
-  "size": 7219183,
-  "notes": "The player now remembers your playback speed for each title: every drama or movie starts at the speed you last picked for it."
+  "versionCode": 35,
+  "versionName": "4.4",
+  "apk": "https://github.com/xaenic/haneul-releases/releases/download/v4.4/Haneul-4.4.apk",
+  "sha256": "6e9ce7d14327ce1e397e9cff03e8d51a450a2f169992a3be00b4f44ddaee7c17",
+  "size": 7219243,
+  "notes": "Load your own subtitle file (SRT, VTT, ASS or SSA): Subtitles → Load from file… on your phone and on the TV. When casting, pick the file on your phone and it plays on the TV."
 }
