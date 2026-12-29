@@ -1,8 +1,8 @@
 {
-  "versionCode": 33,
-  "versionName": "4.2",
-  "apk": "https://github.com/xaenic/haneul-releases/releases/download/v4.2/Haneul-4.2.apk",
-  "sha256": "cd47191996f21516f0909b1e1a7ac8f75ede2481b3ece064b08def14ff9fc835",
-  "size": 7219107,
-  "notes": "New Netflix-style TV look: slim icon menu that opens on focus, the title you're on fills the screen behind the rows, rows that stay in place, and a clear white focus outline."
+  "versionCode": 34,
+  "versionName": "4.3",
+  "apk": "https://github.com/xaenic/haneul-releases/releases/download/v4.3/Haneul-4.3.apk",
+  "sha256": "a15b89028718dd47cd8797d820dae3771eb7ec5458285665b26264cd56af42a6",
+  "size": 7219183,
+  "notes": "The player now remembers your playback speed for each title: every drama or movie starts at the speed you last picked for it."
 }
