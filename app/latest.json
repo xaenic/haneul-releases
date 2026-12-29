@@ -1,8 +1,8 @@
 {
-  "versionCode": 35,
-  "versionName": "4.4",
-  "apk": "https://github.com/xaenic/haneul-releases/releases/download/v4.4/Haneul-4.4.apk",
-  "sha256": "6e9ce7d14327ce1e397e9cff03e8d51a450a2f169992a3be00b4f44ddaee7c17",
-  "size": 7219243,
-  "notes": "Load your own subtitle file (SRT, VTT, ASS or SSA): Subtitles → Load from file… on your phone and on the TV. When casting, pick the file on your phone and it plays on the TV."
+  "versionCode": 36,
+  "versionName": "4.5",
+  "apk": "https://github.com/xaenic/haneul-releases/releases/download/v4.5/Haneul-4.5.apk",
+  "sha256": "b9019a7f81b2aa9ba5309f9ecdbb95a3174219a205098bb7d5f6f573622373ac",
+  "size": 7219299,
+  "notes": "See where each title comes from: search results show the source under each poster, and title pages show it too."
 }
