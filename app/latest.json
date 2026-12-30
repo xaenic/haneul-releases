@@ -1,8 +1,8 @@
 {
-  "versionCode": 36,
-  "versionName": "4.5",
-  "apk": "https://github.com/xaenic/haneul-releases/releases/download/v4.5/Haneul-4.5.apk",
-  "sha256": "b9019a7f81b2aa9ba5309f9ecdbb95a3174219a205098bb7d5f6f573622373ac",
-  "size": 7219299,
-  "notes": "See where each title comes from: search results show the source under each poster, and title pages show it too."
+  "versionCode": 37,
+  "versionName": "4.6",
+  "apk": "https://github.com/xaenic/haneul-releases/releases/download/v4.6/Haneul-4.6.apk",
+  "sha256": "40254ac0f2e2b57ade4fc8b152430fe5f686becc365d6764460d2128ee3fc1c3",
+  "size": 7219375,
+  "notes": "Reset playback speed: Settings → Watching shows the speed new titles start at and how many titles keep their own, and Reset puts everything back to Normal."
 }
